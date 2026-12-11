@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-beacon",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A local macOS overlay that displays AI computer-control status and current task details.",
   "author": {
     "name": "DaveMuselman"
@@ -9,8 +9,14 @@
   "license": "MIT",
   "keywords": [
     "computer-use",
-    "status",
+    "ai-agent",
+    "mcp",
+    "chatgpt",
+    "codex",
+    "desktop-automation",
     "macos",
+    "status-overlay",
+    "human-in-the-loop",
     "accessibility"
   ],
   "extensions": {

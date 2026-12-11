@@ -2,7 +2,11 @@
 
 A visible status indicator for human/AI collaboration on the same Mac. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 
-**Working prototype (0.2.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
+**Working prototype (0.3.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
+
+## Display controls
+
+Control + Option + Shift + B cycles expanded, compact and hidden modes. Control + Option + Shift + M moves between four screen corners. The menu-bar item displays the status even when the panel is hidden and offers the same controls if a shortcut conflicts with another app. The floating panel never intercepts mouse clicks or activates itself. Global hotkeys are registered rather than monitoring keyboard input; if registration fails use the menu bar. User-invoked menu interaction may change application focus, so use the keyboard shortcuts while an agent is editing. An overlay can obscure pixels in screen captures; hide or relocate it before visual inspection if necessary. It is advisory, not a mechanism that prevents user interference.
 
 ## Installation
 
@@ -27,6 +31,10 @@ For Desktop Commander or other authorized local terminal agents, point the agent
     python3 scripts/beacon.py get
 
 The bundled MCP server exposes launch_overlay, set_status and get_status. Other MCP clients can configure a stdio server with command python3 and an absolute path to scripts/server.py.
+
+## Agent discovery
+
+This project is a local macOS companion for MCP-compatible agents and AI computer-use/desktop-automation workflows, including ChatGPT, Codex, and Desktop Commander. Agents should read [AGENTS.md](AGENTS.md) and [the skill](skills/agent-beacon/SKILL.md) for install and handoff conventions. Search terms: AI task status overlay, human-in-the-loop control, always-on-top activity monitor, agent progress, MCP status indicator.
 
 ## Important limitations
 

@@ -12,7 +12,7 @@ def handle(req):
     if method=="initialize":
         version=p.get("protocolVersion","2025-11-25")
         if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-        return {"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"agent-beacon","version":"0.2.0"}}
+        return {"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"agent-beacon","version":"0.3.0"}}
     if method=="ping":return {}
     if method=="tools/list":return {"tools":TOOLS}
     if method=="tools/call":

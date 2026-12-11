@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import Carbon
 
 struct TaskState: Codable {
     var state: String
@@ -16,6 +17,7 @@ final class StatusView: NSView {
     var history: [String] = []
     var needs = ""
     var step = ""
+    var compact = false
     override var isFlipped: Bool { true }
     override func draw(_ dirtyRect: NSRect) {
         NSColor(calibratedWhite: 0.075, alpha: 0.94).setFill()
@@ -42,6 +44,7 @@ final class StatusView: NSView {
         let hint = needs.isEmpty ? (state == "complete" ? "You can resume editing." : state == "waiting" ? "Check ChatGPT to respond." : state == "stopped" || state == "unknown" ? "Check ChatGPT before continuing." : "No input requested. Avoid changing focus.") : needs
         let hintAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .semibold), .foregroundColor: color, .paragraphStyle: style]
         (hint as NSString).draw(in: NSRect(x: 45, y: 65, width: bounds.width - 58, height: 20), withAttributes: hintAttrs)
+        if compact { return }
         NSColor(calibratedWhite: 0.32, alpha: 1).setFill()
         NSBezierPath(rect: NSRect(x: 18, y: 92, width: bounds.width - 36, height: 1)).fill()
         let small: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11, weight: .semibold), .foregroundColor: NSColor(calibratedWhite: 0.6, alpha: 1)]
@@ -58,6 +61,69 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var panel: NSPanel!
     let view = StatusView(frame: NSRect(x: 0, y: 0, width: 550, height: 206))
     var timer: Timer?
+    var mode = UserDefaults.standard.string(forKey: "beaconMode") ?? "expanded"
+    var corner = UserDefaults.standard.integer(forKey: "beaconCorner") % 4
+    var statusItem: NSStatusItem!
+    var hotkeys: [EventHotKeyRef] = []
+    var handler: EventHandlerRef?
+    @objc func cycleMode() {
+        mode = mode == "expanded" ? "compact" : mode == "compact" ? "hidden" : "expanded"
+        UserDefaults.standard.set(mode, forKey: "beaconMode")
+        layoutPanel()
+    }
+    @objc func cycleCorner() {
+        corner = (corner + 1) % 4
+        UserDefaults.standard.set(corner, forKey: "beaconCorner")
+        layoutPanel()
+    }
+    @objc func showExpanded() { mode = "expanded"; UserDefaults.standard.set(mode, forKey: "beaconMode"); layoutPanel() }
+    @objc func quitOverlay() { NSApp.terminate(nil) }
+    @objc func layoutPanel() {
+        guard let screen = NSScreen.main ?? NSScreen.screens.first else { return }
+        let f = screen.visibleFrame
+        let w = min(CGFloat(mode == "compact" ? 440 : 550), max(200, f.width - 24))
+        let h: CGFloat = mode == "compact" ? 88 : 206
+        let x = corner == 0 || corner == 2 ? f.maxX - w - 12 : f.minX + 12
+        let y = corner < 2 ? f.maxY - h - 12 : f.minY + 12
+        view.compact = mode == "compact"
+        panel.setFrame(NSRect(x:x,y:y,width:w,height:h), display:true)
+        view.frame = NSRect(x:0,y:0,width:w,height:h)
+        view.needsDisplay = true
+        if mode == "hidden" { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
+        statusItem?.button?.toolTip = "Agent Beacon: " + mode + " — click for controls"
+    }
+    func setupControls() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem.button?.title = "Beacon"
+        let menu = NSMenu()
+        for (title, action) in [("Cycle expanded / compact / hidden", #selector(cycleMode)), ("Move to next corner", #selector(cycleCorner)), ("Show full activity", #selector(showExpanded)), ("Quit Agent Beacon", #selector(quitOverlay))] {
+            let item = NSMenuItem(title:title,action:action,keyEquivalent:"")
+            item.target = self; menu.addItem(item)
+        }
+        statusItem.menu = menu
+        var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        let result = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
+            guard let event = event, let context = context else { return OSStatus(eventNotHandledErr) }
+            var id = EventHotKeyID()
+            let err = GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil, MemoryLayout<EventHotKeyID>.size, nil, &id)
+            guard err == noErr else { return err }
+            let app = Unmanaged<AppDelegate>.fromOpaque(context).takeUnretainedValue()
+            if id.id == 1 { app.cycleMode() } else if id.id == 2 { app.cycleCorner() } else { return OSStatus(eventNotHandledErr) }
+            return noErr
+        }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        if result == noErr {
+            for (key, id) in [(UInt32(kVK_ANSI_B), UInt32(1)), (UInt32(kVK_ANSI_M), UInt32(2))] {
+                var ref: EventHotKeyRef?
+                let rc = RegisterEventHotKey(key, UInt32(controlKey | optionKey | shiftKey), EventHotKeyID(signature: 0x4245434E, id: id), GetApplicationEventTarget(), 0, &ref)
+                if rc == noErr, let ref = ref { hotkeys.append(ref) }
+            }
+        }
+        NotificationCenter.default.addObserver(self,selector:#selector(layoutPanel),name:NSApplication.didChangeScreenParametersNotification,object:nil)
+    }
+    func applicationWillTerminate(_ notification: Notification) {
+        for key in hotkeys { UnregisterEventHotKey(key) }
+        if let handler = handler { RemoveEventHandler(handler) }
+    }
     let stateURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Agent Beacon/status.json")
     func applicationDidFinishLaunching(_ notification: Notification) {
         let screen = NSScreen.main ?? NSScreen.screens[0]
@@ -72,7 +138,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.hidesOnDeactivate = false
         panel.ignoresMouseEvents = true
         panel.contentView = view
-        panel.orderFrontRegardless()
+        setupControls()
+        layoutPanel()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 0.7, repeats: true) { [weak self] _ in self?.refresh() }
     }
@@ -101,6 +168,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             view.needs = needs
             view.step = step
             view.needsDisplay = true
+            let labels = ["working":"Working","thinking":"Thinking","processing":"Processing","waiting":"INPUT NEEDED","complete":"Done","stopped":"Stopped","unknown":"Unknown"]
+            statusItem?.button?.title = "Beacon: " + (labels[state] ?? "Unknown")
         }
     }
 }
