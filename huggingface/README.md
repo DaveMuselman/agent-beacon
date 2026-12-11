@@ -31,3 +31,7 @@ This Space is a browser simulation only. It requires no account to try and perfo
 ## Real task demonstration
 
 [Watch the actual 38-second screen recording](https://huggingface.co/spaces/BennyFranks/agent-beacon/resolve/main/agent-beacon-real-demo.mp4). Edited for privacy and shortened; shows actual agent-reported activity during publication and automatic hiding at completion.
+
+## Demo 2 — ChatGPT publishing the first demo
+
+[Watch the second real recording](https://huggingface.co/spaces/BennyFranks/agent-beacon/resolve/main/agent-beacon-demo-of-demo.mp4). Shows the ChatGPT request, processing, upload to both platforms and completion. Privacy-cropped and shortened. The original demonstration remains available above.
