@@ -1,0 +1,41 @@
+# Agent Beacon
+
+A visible status indicator for human/AI collaboration on the same Mac. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
+
+**Working prototype (0.1.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task and optional step text. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
+
+## Installation
+
+Requirements: macOS, Xcode command-line tools (Swift), Python 3. Download or clone this repository, inspect the source, then run:
+
+    bash scripts/install.sh
+
+The app is installed in ~/Applications/Agent Beacon.app; status is stored at ~/Library/Application Support/Agent Beacon/status.json. No administrator access required. The app is locally ad-hoc signed. The installer does not set login items or change your other apps.
+
+## Use with ChatGPT, Codex, or another local agent
+
+The repository contains an Agent Plugins manifest, a bundled local stdio MCP server and a skill. Follow the official [plugin packaging guide](https://developers.openai.com/plugins/build/plugins) for local installation/marketplace setup. A compatible local executor and explicit user authorization are required. Desktop-only MCP public directory submissions require OpenAI partner approval; this repository is not an approved directory listing.
+
+For Desktop Commander or other authorized local terminal agents, point the agent to skills/agent-beacon/SKILL.md and provide the full path to scripts/beacon.py. Use the following commands from this repository:
+
+    python3 scripts/beacon.py launch
+    python3 scripts/beacon.py working "Editing video — applying keyframes" --step "2 of 5"
+    python3 scripts/beacon.py complete "Ready for you"
+    python3 scripts/beacon.py stopped "Export interrupted"
+    python3 scripts/beacon.py get
+
+The bundled MCP server exposes launch_overlay, set_status and get_status. Other MCP clients can configure a stdio server with command python3 and an absolute path to scripts/server.py.
+
+## Important limitations
+
+This is not a lock or an automatic task monitor. The agent must update its status and respect the handoff. Unknown appears after five minutes without a working update. Green only reflects the agent's explicit report. Switching focus can still interrupt computer control. Multiple simultaneous agents are not coordinated automatically. No Windows support, automatic lifecycle hooks, or interruption detection in this release. Only the original macOS prototype and local smoke tests have been exercised; clean ChatGPT plugin installation is not yet validated.
+
+## Uninstall
+
+Quit Agent Beacon using Activity Monitor, then remove ~/Applications/Agent Beacon.app. Optionally remove ~/Library/Application Support/Agent Beacon (local status only). Remove the plugin from your client's plugin settings if installed.
+
+## Privacy
+
+All status data stays in a local JSON file. The overlay is visible to anyone viewing the screen, so avoid sensitive details. The MCP adapter has no network listener and no access to keyboard, mouse, screen or editing projects.
+
+MIT license. Independent project; not affiliated with OpenAI or Adobe.
