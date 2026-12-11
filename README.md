@@ -4,6 +4,8 @@
 
 [Try the live interactive demo](https://huggingface.co/spaces/BennyFranks/agent-beacon) · [Download source](https://github.com/DaveMuselman/agent-beacon/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
 
+**Real-world demonstration:** [Watch the 38-second recording on Hugging Face](https://huggingface.co/spaces/BennyFranks/agent-beacon) or [download the MP4](huggingface/agent-beacon-real-demo.mp4). Actual AI-assisted publication of this project, shortened and cropped for privacy; shows live agent-reported status and automatic hiding at completion.
+
 A free, open-source AI activity monitor and human-in-the-loop handoff indicator for macOS, ChatGPT, Codex, Desktop Commander and other local MCP agents. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 
 **Working prototype (0.4.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
