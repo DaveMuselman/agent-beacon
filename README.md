@@ -2,7 +2,7 @@
 
 **See what your AI agent is doing without switching applications or interrupting desktop automation.**
 
-[Try the interactive demo](huggingface/index.html) · [Download source](https://github.com/DaveMuselman/agent-beacon/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
+[Try the live interactive demo](https://huggingface.co/spaces/BennyFranks/agent-beacon) · [Download source](https://github.com/DaveMuselman/agent-beacon/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
 
 A free, open-source AI activity monitor and human-in-the-loop handoff indicator for macOS, ChatGPT, Codex, Desktop Commander and other local MCP agents. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 

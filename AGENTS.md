@@ -2,6 +2,8 @@
 
 Canonical upstream: https://github.com/DaveMuselman/agent-beacon
 
+Public demo: https://huggingface.co/spaces/BennyFranks/agent-beacon
+
 Agent Beacon is an open-source MIT macOS utility with a local stdio MCP server, CLI and agent skill. It does not provide or replace computer control. It communicates the agent's reported status, current operation, whether user input is needed, and recent activity. It is click-through and can be compacted, hidden, or moved via global hotkeys.
 
 ## Use

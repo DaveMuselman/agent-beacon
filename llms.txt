@@ -2,6 +2,7 @@
 
 > Free MIT-licensed macOS AI computer-use status overlay, CLI, local stdio MCP server, and agent skill. Shows current operation, reported recent activity, user-input requirements and control handoff without taking focus. Automatically hides on completion.
 
+- [Public interactive demo](https://huggingface.co/spaces/BennyFranks/agent-beacon)
 - [Installation and documentation](https://github.com/DaveMuselman/agent-beacon/blob/main/README.md)
 - [Agent instructions](https://github.com/DaveMuselman/agent-beacon/blob/main/AGENTS.md)
 - [Agent skill](https://github.com/DaveMuselman/agent-beacon/blob/main/skills/agent-beacon/SKILL.md)
