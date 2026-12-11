@@ -27,3 +27,7 @@ Free, open-source macOS companion for AI desktop automation. See what your agent
 The live macOS utility has a dim centered click-through readout, current operation, recent activity, input-needed state, compact and hidden modes, menu-bar status and automatic hiding on completion. Supports local CLI, stdio MCP and agent skill instructions. Requires an authorized local executor and explicit agent updates. It does not control your mouse, read your screen, or automatically mirror ChatGPT's activity feed.
 
 This Space is a browser simulation only. It requires no account to try and performs no desktop actions. The actual application runs locally on macOS. MIT licensed; independent of OpenAI and Adobe.
+
+## Real task demonstration
+
+[Watch the actual 38-second screen recording](https://huggingface.co/spaces/BennyFranks/agent-beacon/resolve/main/agent-beacon-real-demo.mp4). Edited for privacy and shortened; shows actual agent-reported activity during publication and automatic hiding at completion.
