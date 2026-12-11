@@ -1,6 +1,10 @@
-# Agent Beacon
+# Agent Beacon — AI computer-use status overlay for macOS
 
-A visible status indicator for human/AI collaboration on the same Mac. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
+**See what your AI agent is doing without switching applications or interrupting desktop automation.**
+
+[Try the interactive demo](huggingface/index.html) · [Download source](https://github.com/DaveMuselman/agent-beacon/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
+
+A free, open-source AI activity monitor and human-in-the-loop handoff indicator for macOS, ChatGPT, Codex, Desktop Commander and other local MCP agents. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 
 **Working prototype (0.4.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
 
@@ -12,9 +16,13 @@ Control + Option + Shift + B cycles centered translucent readout, expanded, comp
 
 ## Installation
 
-Requirements: macOS, Xcode command-line tools (Swift), Python 3. Download or clone this repository, inspect the source, then run:
+Requirements: macOS, Xcode command-line tools (Swift), Python 3. Clone the repository and inspect the source before running the installer:
 
-    bash scripts/install.sh
+```sh
+git clone https://github.com/DaveMuselman/agent-beacon.git
+cd agent-beacon
+bash scripts/install.sh
+```
 
 The app is installed in ~/Applications/Agent Beacon.app; status is stored at ~/Library/Application Support/Agent Beacon/status.json. No administrator access required. The app is locally ad-hoc signed. The installer does not set login items or change your other apps.
 
@@ -32,7 +40,13 @@ For Desktop Commander or other authorized local terminal agents, point the agent
     python3 scripts/beacon.py stopped "Export interrupted"
     python3 scripts/beacon.py get
 
-The bundled MCP server exposes launch_overlay, set_status and get_status. Other MCP clients can configure a stdio server with command python3 and an absolute path to scripts/server.py.
+The bundled MCP server exposes `launch_overlay`, `set_status` and `get_status`. Other MCP clients can configure a stdio server using the following JSON, replacing the placeholder with your installation path:
+
+```json
+{"mcpServers":{"agent-beacon":{"command":"python3","args":["/absolute/path/to/agent-beacon/scripts/server.py"]}}}
+```
+
+Read [the agent skill](skills/agent-beacon/SKILL.md) for the task lifecycle. Agents must explicitly mark working, waiting, complete or stopped.
 
 ## Agent discovery
 

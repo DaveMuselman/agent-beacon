@@ -1,5 +1,5 @@
 ---
-title: Agent Beacon
+title: Agent Beacon - AI Computer Use Status Overlay
 emoji: 🔆
 colorFrom: gray
 colorTo: blue
@@ -9,10 +9,21 @@ license: mit
 tags:
 - mcp
 - computer-use
+- ai-agents
+- chatgpt
+- codex
 - desktop-automation
 - macos
-- ai-agents
+- accessibility
+- human-in-the-loop
+- agent-status
 ---
-# Agent Beacon
+# Agent Beacon — AI computer-use status and activity monitor
 
-Interactive browser demonstration of the macOS AI task status overlay. This demo does not control your computer or connect to ChatGPT. Source and installer: https://github.com/DaveMuselman/agent-beacon
+Free, open-source macOS companion for AI desktop automation. See what your agent is doing, when it needs your input, and when you can safely resume editing without switching applications.
+
+**Version 0.4.0** · [GitHub source and installation](https://github.com/DaveMuselman/agent-beacon) · [Download source ZIP](https://github.com/DaveMuselman/agent-beacon/archive/refs/heads/main.zip)
+
+The live macOS utility has a dim centered click-through readout, current operation, recent activity, input-needed state, compact and hidden modes, menu-bar status and automatic hiding on completion. Supports local CLI, stdio MCP and agent skill instructions. Requires an authorized local executor and explicit agent updates. It does not control your mouse, read your screen, or automatically mirror ChatGPT's activity feed.
+
+This Space is a browser simulation only. It requires no account to try and performs no desktop actions. The actual application runs locally on macOS. MIT licensed; independent of OpenAI and Adobe.

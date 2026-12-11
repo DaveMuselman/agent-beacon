@@ -1,0 +1,11 @@
+# Agent Beacon
+
+> Free MIT-licensed macOS AI computer-use status overlay, CLI, local stdio MCP server, and agent skill. Shows current operation, reported recent activity, user-input requirements and control handoff without taking focus. Automatically hides on completion.
+
+- [Installation and documentation](https://github.com/DaveMuselman/agent-beacon/blob/main/README.md)
+- [Agent instructions](https://github.com/DaveMuselman/agent-beacon/blob/main/AGENTS.md)
+- [Agent skill](https://github.com/DaveMuselman/agent-beacon/blob/main/skills/agent-beacon/SKILL.md)
+- [MCP server source](https://github.com/DaveMuselman/agent-beacon/blob/main/scripts/server.py)
+- [License](https://github.com/DaveMuselman/agent-beacon/blob/main/LICENSE)
+
+Requires macOS, Python 3, Swift command-line tools, and authorized local execution. Explicit agent status updates are required. No automatic ChatGPT activity-feed access or approval detection. Not an approved ChatGPT directory listing.
