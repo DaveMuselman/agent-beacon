@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-beacon",
+  "version": "0.2.0",
+  "description": "A local macOS overlay that displays AI computer-control status and current task details.",
+  "author": {
+    "name": "DaveMuselman"
+  },
+  "license": "MIT",
+  "keywords": [
+    "computer-use",
+    "status",
+    "macos",
+    "accessibility"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Agent Beacon",
+        "shortDescription": "AI computer-control status",
+        "longDescription": "Show current operation, recent activity, whether user input is needed, and handoff in a floating macOS overlay. Explicit agent updates required.",
+        "developerName": "DaveMuselman",
+        "category": "Productivity",
+        "capabilities": [
+          "Read status",
+          "Update local status"
+        ]
+      }
+    }
+  }
+}

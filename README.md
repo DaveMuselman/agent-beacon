@@ -2,7 +2,7 @@
 
 A visible status indicator for human/AI collaboration on the same Mac. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 
-**Working prototype (0.1.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task and optional step text. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
+**Working prototype (0.2.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
 
 ## Installation
 
@@ -20,7 +20,9 @@ For Desktop Commander or other authorized local terminal agents, point the agent
 
     python3 scripts/beacon.py launch
     python3 scripts/beacon.py working "Editing video — applying keyframes" --step "2 of 5"
-    python3 scripts/beacon.py complete "Ready for you"
+    python3 scripts/beacon.py thinking "Checking the edit" --needs "No response needed" --event "Applied the keyframes"
+    python3 scripts/beacon.py waiting "Confirm the export" --needs "Reply in ChatGPT to approve"
+    python3 scripts/beacon.py complete "Ready for you" --event "Verified final framing"
     python3 scripts/beacon.py stopped "Export interrupted"
     python3 scripts/beacon.py get
 
@@ -28,7 +30,7 @@ The bundled MCP server exposes launch_overlay, set_status and get_status. Other 
 
 ## Important limitations
 
-This is not a lock or an automatic task monitor. The agent must update its status and respect the handoff. Unknown appears after five minutes without a working update. Green only reflects the agent's explicit report. Switching focus can still interrupt computer control. Multiple simultaneous agents are not coordinated automatically. No Windows support, automatic lifecycle hooks, or interruption detection in this release. Only the original macOS prototype and local smoke tests have been exercised; clean ChatGPT plugin installation is not yet validated.
+This is not a lock or an automatic task monitor. The agent must update its status and respect the handoff. Activity history contains explicit agent-reported milestones, not raw reasoning, ChatGPT interface events or automatically detected tool calls. The overlay does not access the ChatGPT UI or know when a confirmation dialog appears unless the agent reports it. Unknown appears after five minutes without a working update. Green only reflects the agent's explicit report. Switching focus can still interrupt computer control. Multiple simultaneous agents are not coordinated automatically. No Windows support, automatic lifecycle hooks, or interruption detection in this release. Only the original macOS prototype and local smoke tests have been exercised; clean ChatGPT plugin installation is not yet validated.
 
 ## Uninstall
 
