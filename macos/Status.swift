@@ -18,9 +18,10 @@ final class StatusView: NSView {
     var needs = ""
     var step = ""
     var compact = false
+    var translucent = false
     override var isFlipped: Bool { true }
     override func draw(_ dirtyRect: NSRect) {
-        NSColor(calibratedWhite: 0.075, alpha: 0.94).setFill()
+        NSColor(calibratedWhite: 0.075, alpha: translucent ? 0.06 : 0.94).setFill()
         NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: 12, yRadius: 12).fill()
         let color: NSColor
         let title: String
@@ -33,27 +34,36 @@ final class StatusView: NSView {
         case "stopped": color = .systemRed; title = "STOPPED"
         default: color = .systemGray; title = "STATUS UNKNOWN"
         }
+        if translucent {
+            let shadow = NSShadow()
+            shadow.shadowColor = NSColor.black.withAlphaComponent(0.92)
+            shadow.shadowBlurRadius = 3
+            shadow.shadowOffset = NSSize(width: 0, height: -1)
+            shadow.set()
+        }
         color.setFill()
         NSBezierPath(ovalIn: NSRect(x: 18, y: 19, width: 16, height: 16)).fill()
-        let primary: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 22, weight: .bold), .foregroundColor: NSColor.white]
-        (title as NSString).draw(at: NSPoint(x: 45, y: 10), withAttributes: primary)
+        var primary: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: translucent ? 34 : 22, weight: .bold), .foregroundColor: NSColor.white.withAlphaComponent(translucent ? 0.60 : 1)]
+        if translucent { primary[.strokeColor] = NSColor.black.withAlphaComponent(0.75); primary[.strokeWidth] = -1.5 }
+        (title as NSString).draw(at: NSPoint(x: translucent ? 54 : 45, y: 10), withAttributes: primary)
         let style = NSMutableParagraphStyle()
         style.lineBreakMode = .byTruncatingTail
-        let secondary: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 15, weight: .regular), .foregroundColor: NSColor(calibratedWhite: 0.78, alpha: 1), .paragraphStyle: style]
-        (message as NSString).draw(in: NSRect(x: 45, y: 42, width: bounds.width - 58, height: 24), withAttributes: secondary)
+        var secondary: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: translucent ? 23 : 15, weight: .regular), .foregroundColor: NSColor(calibratedWhite: translucent ? 0.94 : 0.78, alpha: translucent ? 0.57 : 1), .paragraphStyle: style]
+        if translucent { secondary[.strokeColor] = NSColor.black.withAlphaComponent(0.8); secondary[.strokeWidth] = -1.5 }
+        (message as NSString).draw(in: NSRect(x: translucent ? 54 : 45, y: translucent ? 53 : 42, width: bounds.width - 68, height: translucent ? 35 : 24), withAttributes: secondary)
         let hint = needs.isEmpty ? (state == "complete" ? "You can resume editing." : state == "waiting" ? "Check ChatGPT to respond." : state == "stopped" || state == "unknown" ? "Check ChatGPT before continuing." : "No input requested. Avoid changing focus.") : needs
-        let hintAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .semibold), .foregroundColor: color, .paragraphStyle: style]
-        (hint as NSString).draw(in: NSRect(x: 45, y: 65, width: bounds.width - 58, height: 20), withAttributes: hintAttrs)
+        let hintAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: translucent ? 17 : 13, weight: .semibold), .foregroundColor: color.withAlphaComponent(translucent ? 0.8 : 1), .paragraphStyle: style]
+        (hint as NSString).draw(in: NSRect(x: translucent ? 54 : 45, y: translucent ? 86 : 65, width: bounds.width - 68, height: 24), withAttributes: hintAttrs)
         if compact { return }
-        NSColor(calibratedWhite: 0.32, alpha: 1).setFill()
-        NSBezierPath(rect: NSRect(x: 18, y: 92, width: bounds.width - 36, height: 1)).fill()
-        let small: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11, weight: .semibold), .foregroundColor: NSColor(calibratedWhite: 0.6, alpha: 1)]
-        ("RECENT ACTIVITY" as NSString).draw(at: NSPoint(x: 18, y: 100), withAttributes: small)
+        NSColor(calibratedWhite: 0.32, alpha: translucent ? 0.35 : 1).setFill()
+        NSBezierPath(rect: NSRect(x: 18, y: translucent ? 120 : 92, width: bounds.width - 36, height: 1)).fill()
+        let small: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: translucent ? 15 : 11, weight: .semibold), .foregroundColor: NSColor(calibratedWhite: 0.8, alpha: translucent ? 0.65 : 1)]
+        ("RECENT ACTIVITY" as NSString).draw(at: NSPoint(x: 18, y: translucent ? 128 : 100), withAttributes: small)
         let lines = history.suffix(4)
         for (i, line) in lines.enumerated() {
-            (("•  " + line) as NSString).draw(in: NSRect(x: 18, y: 119 + CGFloat(i)*19, width: bounds.width - 36, height: 19), withAttributes: secondary)
+            (("•  " + line) as NSString).draw(in: NSRect(x: 18, y: (translucent ? 151 : 119) + CGFloat(i)*(translucent ? 30 : 19), width: bounds.width - 36, height: translucent ? 30 : 19), withAttributes: secondary)
         }
-        if !step.isEmpty { (step as NSString).draw(in: NSRect(x: bounds.width-140, y: 100, width: 122, height: 18), withAttributes: small) }
+        if !step.isEmpty { (step as NSString).draw(in: NSRect(x: bounds.width-140, y: translucent ? 128 : 100, width: 122, height: 18), withAttributes: small) }
 
     }
 }
@@ -61,13 +71,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var panel: NSPanel!
     let view = StatusView(frame: NSRect(x: 0, y: 0, width: 550, height: 206))
     var timer: Timer?
-    var mode = UserDefaults.standard.string(forKey: "beaconMode") ?? "expanded"
+    var mode = UserDefaults.standard.string(forKey: "beaconMode") ?? "readout"
     var corner = UserDefaults.standard.integer(forKey: "beaconCorner") % 4
     var statusItem: NSStatusItem!
     var hotkeys: [EventHotKeyRef] = []
     var handler: EventHandlerRef?
     @objc func cycleMode() {
-        mode = mode == "expanded" ? "compact" : mode == "compact" ? "hidden" : "expanded"
+        mode = mode == "readout" ? "expanded" : mode == "expanded" ? "compact" : mode == "compact" ? "hidden" : "readout"
         UserDefaults.standard.set(mode, forKey: "beaconMode")
         layoutPanel()
     }
@@ -76,27 +86,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.set(corner, forKey: "beaconCorner")
         layoutPanel()
     }
+    @objc func showReadout() { mode = "readout"; UserDefaults.standard.set(mode, forKey: "beaconMode"); layoutPanel() }
     @objc func showExpanded() { mode = "expanded"; UserDefaults.standard.set(mode, forKey: "beaconMode"); layoutPanel() }
     @objc func quitOverlay() { NSApp.terminate(nil) }
     @objc func layoutPanel() {
         guard let screen = NSScreen.main ?? NSScreen.screens.first else { return }
         let f = screen.visibleFrame
-        let w = min(CGFloat(mode == "compact" ? 440 : 550), max(200, f.width - 24))
-        let h: CGFloat = mode == "compact" ? 88 : 206
-        let x = corner == 0 || corner == 2 ? f.maxX - w - 12 : f.minX + 12
-        let y = corner < 2 ? f.maxY - h - 12 : f.minY + 12
+        let w = min(CGFloat(mode == "readout" ? 850 : mode == "compact" ? 440 : 550), max(200, f.width - 24))
+        let h: CGFloat = mode == "readout" ? 280 : mode == "compact" ? 88 : 206
+        let x = mode == "readout" ? f.midX - w/2 : corner == 0 || corner == 2 ? f.maxX - w - 12 : f.minX + 12
+        let y = mode == "readout" ? f.midY - h/2 : corner < 2 ? f.maxY - h - 12 : f.minY + 12
         view.compact = mode == "compact"
+        view.translucent = mode == "readout"
+        panel.hasShadow = mode != "readout"
         panel.setFrame(NSRect(x:x,y:y,width:w,height:h), display:true)
         view.frame = NSRect(x:0,y:0,width:w,height:h)
         view.needsDisplay = true
-        if mode == "hidden" { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
+        if mode == "hidden" || view.state == "complete" { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
         statusItem?.button?.toolTip = "Agent Beacon: " + mode + " — click for controls"
     }
     func setupControls() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.title = "Beacon"
         let menu = NSMenu()
-        for (title, action) in [("Cycle expanded / compact / hidden", #selector(cycleMode)), ("Move to next corner", #selector(cycleCorner)), ("Show full activity", #selector(showExpanded)), ("Quit Agent Beacon", #selector(quitOverlay))] {
+        for (title, action) in [("Cycle readout / expanded / compact / hidden", #selector(cycleMode)), ("Show dim centered readout", #selector(showReadout)), ("Move to next corner", #selector(cycleCorner)), ("Show full activity", #selector(showExpanded)), ("Quit Agent Beacon", #selector(quitOverlay))] {
             let item = NSMenuItem(title:title,action:action,keyEquivalent:"")
             item.target = self; menu.addItem(item)
         }
@@ -162,6 +175,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         if view.state != state || view.message != message || view.history != history || view.needs != needs || view.step != step {
+            let stateChanged = view.state != state
             view.state = state
             view.message = message
             view.history = history
@@ -170,6 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             view.needsDisplay = true
             let labels = ["working":"Working","thinking":"Thinking","processing":"Processing","waiting":"INPUT NEEDED","complete":"Done","stopped":"Stopped","unknown":"Unknown"]
             statusItem?.button?.title = "Beacon: " + (labels[state] ?? "Unknown")
+            if stateChanged { layoutPanel() }
         }
     }
 }

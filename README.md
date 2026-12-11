@@ -2,11 +2,13 @@
 
 A visible status indicator for human/AI collaboration on the same Mac. Built after real editing automation in Premiere Pro was disrupted by switching apps to check AI progress.
 
-**Working prototype (0.3.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
+**Working prototype (0.4.0).** A floating, click-through, nonactivating macOS panel shows AI WORKING, AI THINKING, PROCESSING, YOUR INPUT NEEDED, DONE — YOUR TURN, STOPPED, or STATUS UNKNOWN, plus current task, explicit action-needed text, optional step text, and four recent reported operations. It uses no cloud service. No screenshots, keystrokes, or project files are collected by this package.
 
 ## Display controls
 
-Control + Option + Shift + B cycles expanded, compact and hidden modes. Control + Option + Shift + M moves between four screen corners. The menu-bar item displays the status even when the panel is hidden and offers the same controls if a shortcut conflicts with another app. The floating panel never intercepts mouse clicks or activates itself. Global hotkeys are registered rather than monitoring keyboard input; if registration fails use the menu bar. User-invoked menu interaction may change application focus, so use the keyboard shortcuts while an agent is editing. An overlay can obscure pixels in screen captures; hide or relocate it before visual inspection if necessary. It is advisory, not a mechanism that prevents user interference.
+The centered readout includes recent activity, current task and input-needed text, with a 6% opaque background and outlined translucent lettering. The overlay automatically hides when the agent reports completion; the menu bar remains visible. It returns for the next task unless manually hidden. Use the menu bar to quit entirely.
+
+Control + Option + Shift + B cycles centered translucent readout, expanded, compact and hidden modes. Control + Option + Shift + M moves between four screen corners. The menu-bar item displays the status even when the panel is hidden and offers the same controls if a shortcut conflicts with another app. The floating panel never intercepts mouse clicks or activates itself. Global hotkeys are registered rather than monitoring keyboard input; if registration fails use the menu bar. User-invoked menu interaction may change application focus, so use the keyboard shortcuts while an agent is editing. An overlay can obscure pixels in screen captures; hide or relocate it before visual inspection if necessary. It is advisory, not a mechanism that prevents user interference.
 
 ## Installation
 

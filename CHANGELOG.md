@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- Dim centered activity readout with larger outlined lettering and full recent activity.
+- Automatically hide the floating overlay when the agent reports completion.
+
 ## 0.3.0
 - Expanded, compact, hidden display modes; click-through panel remains nonactivating.
 - Global hotkeys for display mode and screen corner; menu-bar status and fallback controls.
