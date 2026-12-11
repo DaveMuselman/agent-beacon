@@ -12,3 +12,5 @@
 Requires macOS, Python 3, Swift command-line tools, and authorized local execution. Explicit agent status updates are required. No automatic ChatGPT activity-feed access or approval detection. Not an approved ChatGPT directory listing.
 
 - [Actual screen recording (privacy-edited, 38 seconds)](https://github.com/DaveMuselman/agent-beacon/blob/main/huggingface/agent-beacon-real-demo.mp4)
+
+- [Second actual recording: ChatGPT publishing the first demo](https://github.com/DaveMuselman/agent-beacon/blob/main/huggingface/agent-beacon-demo-of-demo.mp4)
